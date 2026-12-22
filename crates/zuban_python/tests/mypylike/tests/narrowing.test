@@ -2545,3 +2545,28 @@ else:
 
 x = deps.items()
 val = {k: v for k, v in deps.items()}
+
+[case typing_extensions_assert_never_py39]
+# flags: --python-version 3.9
+from typing import Union
+from typing_extensions import Never, assert_never
+
+def f(x: Union[int, str]) -> int:
+    if isinstance(x, int):
+        return x
+    assert_never(x)  # E: Argument 1 to "assert_never" has incompatible type "str"; expected "Never"
+
+def g(x: Union[int, str]) -> int:
+    if isinstance(x, int):
+        return x
+    if isinstance(x, str):
+        return len(x)
+    assert_never(x)
+
+def local_assert_never(x: Never) -> Never:
+    raise AssertionError(x)
+
+def h(x: Union[int, str]) -> int:
+    if isinstance(x, int):
+        return x
+    local_assert_never(x)  # E: Argument 1 to "local_assert_never" has incompatible type "str"; expected "Never"

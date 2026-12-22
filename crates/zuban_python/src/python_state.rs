@@ -1445,6 +1445,8 @@ fn typing_changes(
     set_typing_inference(t, "sentinel", Specific::BuiltinsSentinel);
     set_typing_inference(t, "Sentinel", Specific::BuiltinsSentinel);
     set_typing_inference(t, "disjoint_base", Specific::TypingDisjointBase);
+    set_typing_inference(t, "Never", Specific::TypingNeverOrNoReturn);
+    set_typing_inference(t, "NoReturn", Specific::TypingNeverOrNoReturn);
 
     for module in [typing, mypy_extensions, typing_extensions] {
         set_typing_inference(module, "TypedDict", Specific::TypingTypedDict);
